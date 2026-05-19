@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Simulation of FeRAM Memory Cell Operation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="title-band">
+      <div>
+        <p class="eyebrow">Physics Project</p>
+        <h1>Interactive Simulation of Ferroelectric RAM (FeRAM) Memory Cell Operation</h1>
+        <p class="subtitle">
+          Explore non-volatile binary storage using two stable polarization states in a ferroelectric capacitor.
+        </p>
+      </div>
+      <div class="state-card" aria-live="polite">
+        <span class="state-label">Stored Bit</span>
+        <strong id="storedBit">1</strong>
+        <span id="stateText">Polarization points upward</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="simulation-panel">
+        <div class="panel-head">
+          <div>
+            <h2>FeRAM Cell Model</h2>
+            <p>Word line selects the transistor. Bit line senses charge from the ferroelectric capacitor.</p>
+          </div>
+          <button id="resetBtn" class="icon-button" type="button">Reset</button>
+        </div>
+
+        <div class="cell-stage">
+          <canvas id="cellCanvas" width="820" height="470" aria-label="FeRAM cell animation"></canvas>
+        </div>
+
+        <div class="memory-strip" id="memoryStrip" aria-label="Binary FeRAM memory cells"></div>
+
+        <div class="readout-grid">
+          <div>
+            <span>Polarization</span>
+            <strong id="polValue">+1.00</strong>
+          </div>
+          <div>
+            <span>Applied Voltage</span>
+            <strong id="voltageValue">0.0 V</strong>
+          </div>
+          <div>
+            <span>Read Signal</span>
+            <strong id="readSignal">Waiting</strong>
+          </div>
+        </div>
+      </div>
+
+      <aside class="controls-panel">
+        <h2>Data Encoder</h2>
+        <label class="field-label" for="dataInput">Input value</label>
+        <textarea id="dataInput" rows="3" placeholder="Type text, a number, or bits">Hi</textarea>
+        <button id="encodeBtn" class="wide-button encode-button" type="button">Convert and Write Memory</button>
+
+        <div class="binary-box">
+          <span id="detectedType">Detected input: Text</span>
+          <strong id="binaryOutput">01001000 01101001</strong>
+        </div>
+
+        <div class="button-row">
+          <button id="writeOneBtn" type="button">Write 1</button>
+          <button id="writeZeroBtn" type="button">Write 0</button>
+        </div>
+        <button id="readBtn" class="wide-button" type="button">Read Cell</button>
+
+        <label class="slider-label" for="voltageSlider">
+          Manual write voltage
+          <span id="sliderText">0.0 V</span>
+        </label>
+        <input id="voltageSlider" type="range" min="-5" max="5" value="0" step="0.1">
+
+        <div class="concept-box">
+          <h3>How the bit is stored</h3>
+          <p>
+            A ferroelectric layer keeps its polarization after voltage is removed. Upward polarization is treated
+            as binary 1, and downward polarization is treated as binary 0.
+          </p>
+        </div>
+
+        <div class="steps-box">
+          <h3>Operation Log</h3>
+          <ol id="logList">
+            <li>Default text Hi is loaded as binary FeRAM cells.</li>
+          </ol>
+        </div>
+      </aside>
+    </section>
+
+    <section class="analysis-band">
+      <div>
+        <h2>Ferroelectric Hysteresis Curve</h2>
+        <canvas id="hysteresisCanvas" width="620" height="360" aria-label="Polarization voltage hysteresis graph"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
